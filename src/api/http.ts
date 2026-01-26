@@ -34,21 +34,9 @@ export const deleteBookById = async ({ onSuccess, onError,id }) => {
     onError && onError(error);
   }
 };
-const body = {
-  createdAt: "2026-01-18T12:26:18.563Z",
-  name_of_author: "Priscilla McLaughlin",
-  cover: "https://picsum.photos/seed/99hYw/2332/2402",
-  price_of_book: "395.65",
-  email_of_seller: "Everardo.Feeney-Effertz32@yahoo.com",
-};
-const updateBody = {
-  createdAt: "2027-01-18T12:26:18.563Z",
-  name_of_author: "name search",
-  cover: "https://picsum.photos/seed/99hYw/2332/2402",
-  price_of_book: "395.65",
-  email_of_seller: "haidpo.Feeney-Effertz32@yahoo.com",
-};
-export const createBook = async ({ onSuccess, onError }) => {
+
+
+export const createBook = async ({ onSuccess, onError,body }) => {
   try {
     const response = await axios.post(endPoint, body);
     Alert.alert("Book Created");
@@ -58,9 +46,9 @@ export const createBook = async ({ onSuccess, onError }) => {
     onError && onError(error);
   }
 };
-export const updateBook = async ({ onSuccess, onError }) => {
+export const updateBook = async ({ onSuccess, onError,updateBody,id }) => {
   try {
-    const response = await axios.put(`${endPoint}/8`, updateBody);
+    const response = await axios.put(`${endPoint}/${id}`, updateBody);
     Alert.alert("updated book");
     onSuccess && onSuccess(response.data);
   } catch (error) {

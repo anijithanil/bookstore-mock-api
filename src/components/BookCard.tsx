@@ -10,9 +10,10 @@ interface BookCardInterface {
   price: string;
   imageUri: string;
   onDeleteItem:()=>{}
+  onEditItem:()=>{}
 }
 
-const BookCard = ({ title, author, imageUri, price,onDeleteItem }: BookCardInterface) => {
+const BookCard = ({ title, author, imageUri, price,onDeleteItem,onEditItem }: BookCardInterface) => {
 
   return (
     <View style={styles.container}>
@@ -35,7 +36,7 @@ const BookCard = ({ title, author, imageUri, price,onDeleteItem }: BookCardInter
         <TouchableOpacity style={styles.circleButton} onPress={onDeleteItem}>
           <MaterialIcons name="delete-outline" size={20} color="red" />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.circleButton}>
+        <TouchableOpacity style={styles.circleButton} onPress={onEditItem}>
           <Feather name="edit" size={20} color="#25a" />
         </TouchableOpacity>
       </View>
